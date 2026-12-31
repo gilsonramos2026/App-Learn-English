@@ -2,9 +2,7 @@ server:
   port: ${PORT:8080}
 app:
   mail:
-    mode: ${APP_MAIL_MODE:mailjet}
-    api-key: ${MAILJET_API_KEY:}
-    secret-key: ${MAILJET_SECRET_KEY:}
+    mode: ${APP_MAIL_MODE:smtp}
     from: ${MAIL_FROM:}
   admin-email: ${ADMIN_EMAIL:}
 spring:
@@ -12,6 +10,21 @@ spring:
     url: ${DB_URL:jdbc:postgresql://localhost:5433/english}
     username: ${DB_USER:postgres}
     password: ${DB_PASSWORD:postgres}
+  mail:
+    host: ${SMTP_HOST:https://gmail.com}
+    port: ${SMTP_PORT:587}
+    username: ${MAIL_FROM:}
+    password: ${GMAIL_APP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
   jpa:
     open-in-view: false
     hibernate:
