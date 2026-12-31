@@ -16,7 +16,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
-/** Envia pela API HTTPS da Mailjet: hospedagens gratuitas costumam bloquear SMTP. */
 @Component
 @ConditionalOnProperty(name = "app.mail.mode", havingValue = "mailjet")
 public class BrevoEmailSender implements EmailSender {
@@ -58,4 +57,3 @@ public class BrevoEmailSender implements EmailSender {
         }
     }
 }
-
