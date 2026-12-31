@@ -1,9 +1,10 @@
-server:
+﻿server:
   port: ${PORT:8080}
 app:
   mail:
-    mode: ${APP_MAIL_MODE:log}
-    api-key: ${BREVO_API_KEY:}
+    mode: ${APP_MAIL_MODE:mailjet}
+    api-key: ${MAILJET_API_KEY:}
+    secret-key: ${MAILJET_SECRET_KEY:}
     from: ${MAIL_FROM:}
   admin-email: ${ADMIN_EMAIL:}
 spring:

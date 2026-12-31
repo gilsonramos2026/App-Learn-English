@@ -1,4 +1,4 @@
-services:
+﻿services:
   - type: web
     name: english-path
     runtime: docker
@@ -8,6 +8,7 @@ services:
       - { key: DB_URL, sync: false }
       - { key: DB_USER, sync: false }
       - { key: DB_PASSWORD, sync: false }
-      - { key: BREVO_API_KEY, sync: false }
+      - { key: MAILJET_API_KEY, sync: false }
+      - { key: MAILJET_SECRET_KEY, sync: false }
       - { key: MAIL_FROM, sync: false }
       - { key: ADMIN_EMAIL, sync: false }
