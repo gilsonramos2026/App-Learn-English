@@ -1,4 +1,4 @@
-﻿package br.com.learnenglish.service;
+package br.com.learnenglish.service;
 
 import br.com.learnenglish.exception.ApiException;
 import java.nio.charset.StandardCharsets;
