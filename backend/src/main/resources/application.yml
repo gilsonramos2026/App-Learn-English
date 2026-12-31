@@ -1,0 +1,20 @@
+server:
+  port: ${PORT:8080}
+app:
+  mail:
+    mode: ${APP_MAIL_MODE:log}
+    api-key: ${BREVO_API_KEY:}
+    from: ${MAIL_FROM:}
+  admin-email: ${ADMIN_EMAIL:}
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/english}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  mvc:
+    problemdetails:
+      enabled: true

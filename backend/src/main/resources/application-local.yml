@@ -1,0 +1,9 @@
+# Desenvolvimento sem Docker: banco em arquivo (./data) e código de acesso no console.
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/english;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password: ""
+app:
+  mail:
+    mode: log
