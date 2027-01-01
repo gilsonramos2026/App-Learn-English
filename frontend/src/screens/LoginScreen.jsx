@@ -2,17 +2,23 @@ import { useState } from 'react'
 import { api, session } from '../api'
 import ErrorMessage from '../components/ErrorMessage'
 import ThemeButton from '../components/ThemeButton'
+import { LgpdNotice } from '../components/LgpdModal'
 
 export default function LoginScreen({ onLogin }) {
   const [email, setEmail] = useState('')
   const [code, setCode] = useState('')
   const [nickname, setNickname] = useState('')
+  const [acceptedLgpd, setAcceptedLgpd] = useState(false)
   const [step, setStep] = useState('email')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
 
   async function submit(event) {
     event.preventDefault()
+    if (step === 'code' && nickname.trim() && !acceptedLgpd) {
+      setError('Aceite os Termos de Uso e a Política de Privacidade (LGPD) para criar sua conta.')
+      return
+    }
     setSending(true)
     setError('')
     try {
@@ -47,6 +53,7 @@ export default function LoginScreen({ onLogin }) {
               value={email} onChange={(e) => setEmail(e.target.value)} />
             <button className="primary" disabled={sending}>Receber código</button>
             <p className="hint">Usamos o e-mail só para entrar. Ele não aparece no ranking.</p>
+            <LgpdNotice />
           </>
         ) : (
           <>
@@ -55,6 +62,13 @@ export default function LoginScreen({ onLogin }) {
               required value={code} onChange={(e) => setCode(e.target.value)} />
             <label htmlFor="nickname">Apelido (só no primeiro acesso)</label>
             <input id="nickname" maxLength={30} value={nickname} onChange={(e) => setNickname(e.target.value)} />
+            {nickname.trim().length > 0 && (
+              <LgpdNotice
+                requireCheckbox
+                checked={acceptedLgpd}
+                onChange={setAcceptedLgpd}
+              />
+            )}
             <button className="primary" disabled={sending}>Entrar</button>
             <p className="hint">Não chegou? Veja a caixa de spam.</p>
             <button type="button" className="link" onClick={() => { setStep('email'); setCode(''); setError('') }}>
