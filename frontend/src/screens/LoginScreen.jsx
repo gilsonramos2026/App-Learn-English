@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { api, session } from '../api'
 import ErrorMessage from '../components/ErrorMessage'
 import ThemeButton from '../components/ThemeButton'
@@ -11,7 +11,14 @@ export default function LoginScreen({ onLogin }) {
   const [acceptedLgpd, setAcceptedLgpd] = useState(false)
   const [step, setStep] = useState('email')
   const [sending, setSending] = useState(false)
+  const [cooldown, setCooldown] = useState(0)
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    if (cooldown <= 0) return
+    const timer = setTimeout(() => setCooldown((prev) => prev - 1), 1000)
+    return () => clearTimeout(timer)
+  }, [cooldown])
 
   async function submit(event) {
     event.preventDefault()
@@ -25,6 +32,7 @@ export default function LoginScreen({ onLogin }) {
       if (step === 'email') {
         await api.requestCode(email)
         setStep('code')
+        setCooldown(30)
       } else {
         const { token } = await api.verify(email, code, nickname.trim())
         session.save(token)
@@ -70,9 +78,14 @@ export default function LoginScreen({ onLogin }) {
               />
             )}
             <button className="primary" disabled={sending}>Entrar</button>
-            <p className="hint">Não chegou? Veja a caixa de spam.</p>
-            <button type="button" className="link" onClick={() => { setStep('email'); setCode(''); setError('') }}>
-              Trocar e-mail ou reenviar
+            <p className="hint">Não chegou? Veja a caixa de spam e use sempre o código mais recente.</p>
+            <button
+              type="button"
+              className="link"
+              disabled={cooldown > 0}
+              onClick={() => { setStep('email'); setCode(''); setError('') }}
+            >
+              {cooldown > 0 ? `Aguarde ${cooldown}s para trocar e-mail ou reenviar` : 'Trocar e-mail ou reenviar'}
             </button>
           </>
         )}
