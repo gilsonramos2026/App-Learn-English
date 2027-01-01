@@ -36,6 +36,7 @@ O projeto foi desenvolvido com foco em demonstrar conhecimentos de arquitetura d
 | :--- | :--- |
 | 🌐 Aplicação em produção | [Acessar aplicação](https://english-path-ddtx.onrender.com/) |
 | 📘 Swagger UI | [Documentação da API](https://english-path-ddtx.onrender.com/swagger-ui.html) |
+| 📄 Regras de Negócio | [Documento PDF](docs/regras-de-negocio-english-path.pdf) |
 | 💻 Repositório | [GitHub](https://github.com/gilsonramos2026) |
 | 🔗 Perfil Profissional | [LinkedIn](https://www.linkedin.com/in/gilsonramos2026) |
 
