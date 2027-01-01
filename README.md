@@ -33,12 +33,14 @@ O projeto foi desenvolvido com foco em demonstrar conhecimentos de arquitetura d
 ## 🚀 Aplicação e Recursos
 
 | Recurso | Link |
-|---|---|
-| 🌐 Aplicação em produção | [Acessar aplicação](INSERIR_URL_FRONTEND) |
-| 📘 Swagger UI | [Documentação da API](INSERIR_URL_SWAGGER) |
-| 💻 Repositório | [GitHub](INSERIR_URL_REPOSITORIO) |
+| :--- | :--- |
+| 🌐 Aplicação em produção | [Acessar aplicação](https://english-path-ddtx.onrender.com/) |
+| 📘 Swagger UI | [Documentação da API](https://english-path-ddtx.onrender.com/swagger-ui.html) |
+| 💻 Repositório | [GitHub](https://github.com/gilsonramos2026) |
+| 🔗 Perfil Profissional | [LinkedIn](https://www.linkedin.com/in/gilsonramos2026) |
 
 ---
+
 
 ## ✨ Funcionalidades
 
@@ -415,5 +417,8 @@ A reprodução, redistribuição, comercialização ou utilização não autoriz
 </p>
 
 <p align="center">
-  <a href="INSERIR_URL_REPOSITORIO">GitHub</a>
+  <a href="https://github.com/gilsonramos2026">GitHub</a>
+</p>
+<p align="center">
+  <a href="https://www.linkedin.com/in/gilsonramos2026">Linkedin</a>
 </p>
